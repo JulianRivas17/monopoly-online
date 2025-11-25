@@ -1,0 +1,206 @@
+.tile-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.tile-modal-content {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 20px;
+  padding: 0;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.4s ease-out;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.tile-modal-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px 25px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  color: white;
+}
+
+.tile-icon {
+  font-size: 2.5em;
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.tile-modal-header h2 {
+  margin: 0;
+  font-size: 1.5em;
+  flex: 1;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tile-modal-close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 2em;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  line-height: 1;
+  padding: 0;
+}
+
+.tile-modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+
+.tile-modal-body {
+  padding: 25px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.tile-description {
+  margin-bottom: 20px;
+}
+
+.tile-description p {
+  margin: 0;
+  font-size: 1.1em;
+  line-height: 1.6;
+  color: #333;
+}
+
+.tile-property-info,
+.tile-tax-info {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-weight: 600;
+  color: #666;
+  font-size: 0.95em;
+}
+
+.info-value {
+  font-weight: bold;
+  color: #333;
+  font-size: 1.05em;
+}
+
+.tile-cards-examples {
+  background: #fff9e6;
+  border-left: 4px solid #fdcb6e;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+.tile-cards-examples h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.1em;
+  color: #e17055;
+}
+
+.tile-cards-examples ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style-type: none;
+}
+
+.tile-cards-examples li {
+  padding: 5px 0;
+  color: #2d3436;
+  position: relative;
+  padding-left: 20px;
+}
+
+.tile-cards-examples li::before {
+  content: '🎴';
+  position: absolute;
+  left: 0;
+}
+
+.tile-modal-footer {
+  padding: 20px 25px;
+  background: #f8f9fa;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tile-modal-ok-btn {
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.tile-modal-ok-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.tile-modal-ok-btn:active {
+  transform: translateY(0);
+}
+
+
+

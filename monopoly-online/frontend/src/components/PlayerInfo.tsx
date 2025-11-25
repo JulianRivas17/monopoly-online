@@ -8,10 +8,28 @@ interface PlayerInfoProps {
 }
 
 export default function PlayerInfo({ player, isCurrentPlayer, isYou }: PlayerInfoProps) {
+  const getPieceEmoji = (piece: string | null | undefined): string => {
+    if (!piece) return '👤';
+    const emojis: { [key: string]: string } = {
+      dog: '🐕',
+      car: '🚗',
+      hat: '🎩',
+      ship: '🚢',
+      shoe: '👞',
+      wheelbarrow: '🛒',
+      thimble: '🧵',
+      boot: '🥾',
+    };
+    return emojis[piece] || '👤';
+  };
+
   return (
     <div className={`player-info ${isCurrentPlayer ? 'current' : ''} ${isYou ? 'you' : ''}`}>
       <div className="player-header">
-        <h3>{player.name} {isYou && '(Tú)'}</h3>
+        <div className="player-name-row">
+          <span className="player-piece">{getPieceEmoji(player.piece)}</span>
+          <h3>{player.name} {isYou && '(Tú)'}</h3>
+        </div>
         {isCurrentPlayer && <span className="turn-badge">Tu Turno</span>}
       </div>
       <div className="player-stats">

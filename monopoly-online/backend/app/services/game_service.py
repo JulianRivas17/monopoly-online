@@ -104,56 +104,64 @@ def _initialize_properties() -> dict[int, PropertyTile]:
 def _create_board() -> list[BoardTile]:
     """Crea el tablero básico de Monopoly con 40 casillas"""
     board = [
-        BoardTile(position=0, name="Salida", type="go"),
-        BoardTile(position=1, name="Calle Mediterránea", type="property", price=60, rent=2),
-        BoardTile(position=2, name="Caja de Comunidad", type="community_chest"),
-        BoardTile(position=3, name="Calle Báltica", type="property", price=60, rent=4),
-        BoardTile(position=4, name="Impuesto sobre la Renta", type="tax"),
-        BoardTile(position=5, name="Ferrocarril Reading", type="property", price=200, rent=25),
-        BoardTile(position=6, name="Calle Oriental", type="property", price=100, rent=6),
-        BoardTile(position=7, name="Suerte", type="chance"),
-        BoardTile(position=8, name="Calle Vermont", type="property", price=100, rent=6),
-        BoardTile(position=9, name="Calle Connecticut", type="property", price=120, rent=8),
-        BoardTile(position=10, name="Cárcel", type="jail"),
-        BoardTile(position=11, name="Plaza San Carlos", type="property", price=140, rent=10),
-        BoardTile(position=12, name="Compañía Eléctrica", type="property", price=150, rent=0),
-        BoardTile(position=13, name="Avenida de los Estados", type="property", price=140, rent=10),
-        BoardTile(position=14, name="Avenida Virginia", type="property", price=160, rent=12),
-        BoardTile(position=15, name="Ferrocarril Pensilvania", type="property", price=200, rent=25),
-        BoardTile(position=16, name="Plaza San Jaime", type="property", price=180, rent=14),
-        BoardTile(position=17, name="Caja de Comunidad", type="community_chest"),
-        BoardTile(position=18, name="Avenida Tennessee", type="property", price=180, rent=14),
-        BoardTile(position=19, name="Avenida Nueva York", type="property", price=200, rent=16),
-        BoardTile(position=20, name="Parada Gratuita", type="go"),
-        BoardTile(position=21, name="Avenida Kentucky", type="property", price=220, rent=18),
-        BoardTile(position=22, name="Suerte", type="chance"),
-        BoardTile(position=23, name="Avenida Indiana", type="property", price=220, rent=18),
-        BoardTile(position=24, name="Avenida Illinois", type="property", price=240, rent=20),
-        BoardTile(position=25, name="Ferrocarril B&O", type="property", price=200, rent=25),
-        BoardTile(position=26, name="Avenida Atlántico", type="property", price=260, rent=22),
-        BoardTile(position=27, name="Avenida Ventnor", type="property", price=260, rent=22),
-        BoardTile(position=28, name="Compañía de Agua", type="property", price=150, rent=0),
-        BoardTile(position=29, name="Jardines Marvin", type="property", price=280, rent=24),
-        BoardTile(position=30, name="Ir a la Cárcel", type="go_to_jail"),
-        BoardTile(position=31, name="Avenida Pacífico", type="property", price=300, rent=26),
-        BoardTile(position=32, name="Avenida Carolina del Norte", type="property", price=300, rent=26),
-        BoardTile(position=33, name="Caja de Comunidad", type="community_chest"),
-        BoardTile(position=34, name="Avenida Pensilvania", type="property", price=320, rent=28),
-        BoardTile(position=35, name="Ferrocarril de Short Line", type="property", price=200, rent=25),
-        BoardTile(position=36, name="Suerte", type="chance"),
-        BoardTile(position=37, name="Parque del Paseo", type="property", price=350, rent=35),
-        BoardTile(position=38, name="Impuesto de Lujo", type="tax"),
-        BoardTile(position=39, name="Avenida del Parque", type="property", price=400, rent=50),
+        BoardTile(index=0, name="Salida", type="go"),
+        BoardTile(index=1, name="Calle Mediterránea", type="property", price=60, rent=2),
+        BoardTile(index=2, name="Caja de Comunidad", type="community_chest"),
+        BoardTile(index=3, name="Calle Báltica", type="property", price=60, rent=4),
+        BoardTile(index=4, name="Impuesto sobre la Renta", type="tax"),
+        BoardTile(index=5, name="Ferrocarril Reading", type="property", price=200, rent=25),
+        BoardTile(index=6, name="Calle Oriental", type="property", price=100, rent=6),
+        BoardTile(index=7, name="Suerte", type="chance"),
+        BoardTile(index=8, name="Calle Vermont", type="property", price=100, rent=6),
+        BoardTile(index=9, name="Calle Connecticut", type="property", price=120, rent=8),
+        BoardTile(index=10, name="Cárcel", type="jail"),
+        BoardTile(index=11, name="Plaza San Carlos", type="property", price=140, rent=10),
+        BoardTile(index=12, name="Compañía Eléctrica", type="property", price=150, rent=0),
+        BoardTile(index=13, name="Avenida de los Estados", type="property", price=140, rent=10),
+        BoardTile(index=14, name="Avenida Virginia", type="property", price=160, rent=12),
+        BoardTile(index=15, name="Ferrocarril Pensilvania", type="property", price=200, rent=25),
+        BoardTile(index=16, name="Plaza San Jaime", type="property", price=180, rent=14),
+        BoardTile(index=17, name="Caja de Comunidad", type="community_chest"),
+        BoardTile(index=18, name="Avenida Tennessee", type="property", price=180, rent=14),
+        BoardTile(index=19, name="Avenida Nueva York", type="property", price=200, rent=16),
+        BoardTile(index=20, name="Parada Gratuita", type="go"),
+        BoardTile(index=21, name="Avenida Kentucky", type="property", price=220, rent=18),
+        BoardTile(index=22, name="Suerte", type="chance"),
+        BoardTile(index=23, name="Avenida Indiana", type="property", price=220, rent=18),
+        BoardTile(index=24, name="Avenida Illinois", type="property", price=240, rent=20),
+        BoardTile(index=25, name="Ferrocarril B&O", type="property", price=200, rent=25),
+        BoardTile(index=26, name="Avenida Atlántico", type="property", price=260, rent=22),
+        BoardTile(index=27, name="Avenida Ventnor", type="property", price=260, rent=22),
+        BoardTile(index=28, name="Compañía de Agua", type="property", price=150, rent=0),
+        BoardTile(index=29, name="Jardines Marvin", type="property", price=280, rent=24),
+        BoardTile(index=30, name="Ir a la Cárcel", type="go_to_jail"),
+        BoardTile(index=31, name="Avenida Pacífico", type="property", price=300, rent=26),
+        BoardTile(index=32, name="Avenida Carolina del Norte", type="property", price=300, rent=26),
+        BoardTile(index=33, name="Caja de Comunidad", type="community_chest"),
+        BoardTile(index=34, name="Avenida Pensilvania", type="property", price=320, rent=28),
+        BoardTile(index=35, name="Ferrocarril de Short Line", type="property", price=200, rent=25),
+        BoardTile(index=36, name="Suerte", type="chance"),
+        BoardTile(index=37, name="Parque del Paseo", type="property", price=350, rent=35),
+        BoardTile(index=38, name="Impuesto de Lujo", type="tax"),
+        BoardTile(index=39, name="Avenida del Parque", type="property", price=400, rent=50),
     ]
     return board
 
-def create_game(player_names: list[str]) -> Game:
+def create_game(player_names: list[str], player_pieces: list[str] = None, player_ids: list[str] = None) -> Game:
     """Crea un nuevo juego con los nombres de jugadores proporcionados"""
     game_id = str(uuid4())
     
+    # Si no se proporcionan fichas, usar None
+    if player_pieces is None:
+        player_pieces = [None] * len(player_names)
+    
+    # Si no se proporcionan IDs, generar nuevos
+    if player_ids is None:
+        player_ids = [str(uuid4()) for _ in player_names]
+    
     players = [
-        Player(id=str(uuid4()), name=name)
-        for name in player_names
+        Player(id=player_ids[i], name=name, piece=player_pieces[i])
+        for i, name in enumerate(player_names)
     ]
     
     # Establecer el primer jugador como current_player si hay jugadores
@@ -267,7 +275,9 @@ class GameService:
                 money=p.money,
                 in_jail=p.in_jail,
                 jail_turns=p.jail_turns,
-                get_out_of_jail_cards=p.get_out_of_jail_cards
+                get_out_of_jail_cards=p.get_out_of_jail_cards,
+                piece=p.piece,
+                has_rolled_dice=p.has_rolled_dice
             )
             for p in game.players
         ]
@@ -307,6 +317,10 @@ class GameService:
         if game.status != "running":
             raise ValueError("El juego no está en ejecución")
         
+        # Validar que el jugador no haya tirado los dados ya en este turno
+        if player.has_rolled_dice:
+            raise ValueError("Ya tiraste los dados en este turno")
+        
         # Generar dos dados aleatorios (1-6)
         dice_1 = random.randint(1, 6)
         dice_2 = random.randint(1, 6)
@@ -345,6 +359,9 @@ class GameService:
             # Si pasó por salida, dar $200
             if passed_go:
                 player.money += 200
+        
+        # Marcar que el jugador ya tiró los dados en este turno
+        player.has_rolled_dice = True
         
         return RollResult(
             game_id=game_id,
@@ -409,6 +426,9 @@ class GameService:
             game.current_turn += 1
             game.current_player_id = next_player.id
             
+            # Resetear el flag de tirada de dados para el nuevo jugador
+            next_player.has_rolled_dice = False
+            
             # Verificar si el juego terminó después del cambio
             GameService.check_game_over(game_id)
         
@@ -432,7 +452,7 @@ class GameService:
         
         for tile in board_tiles:
             tile_dto = TileDTO(
-                index=tile.position,
+                index=tile.index,
                 name=tile.name,
                 type=tile.type,
                 price=tile.price,
@@ -440,8 +460,8 @@ class GameService:
             )
             
             # Si es una propiedad, agregar información adicional
-            if tile.type == "property" and tile.position in game.properties:
-                prop = game.properties[tile.position]
+            if tile.type == "property" and tile.index in game.properties:
+                prop = game.properties[tile.index]
                 tile_dto.owner_id = prop.owner_id
                 tile_dto.houses = prop.houses
                 tile_dto.hotel = prop.hotel

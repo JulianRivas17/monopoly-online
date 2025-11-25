@@ -9,6 +9,7 @@ interface GameControlsProps {
   playerPosition: number;
   inJail: boolean;
   hasGetOutOfJailCard: boolean;
+  hasRolledDice: boolean;
   onAction: () => void;
 }
 
@@ -19,6 +20,7 @@ export default function GameControls({
   playerPosition,
   inJail,
   hasGetOutOfJailCard,
+  hasRolledDice,
   onAction,
 }: GameControlsProps) {
   const [loading, setLoading] = useState<string | null>(null);
@@ -112,10 +114,10 @@ export default function GameControls({
           <>
             <button
               onClick={handleRollDice}
-              disabled={loading !== null}
+              disabled={loading !== null || hasRolledDice}
               className="control-btn primary"
             >
-              {loading === 'roll' ? 'Tirando...' : '🎲 Tirar Dados'}
+              {loading === 'roll' ? 'Tirando...' : hasRolledDice ? '✅ Ya tiraste' : '🎲 Tirar Dados'}
             </button>
             <button
               onClick={handleBuyProperty}

@@ -1,15 +1,17 @@
 from fastapi import FastAPI, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1.game_routes import router as game_router
+from app.api.v1.room_routes import router as room_router
 from app.websockets.game_ws import websocket_endpoint
 
 app = FastAPI(title="Monopoly Online API")
 
 # Configurar CORS
+# En desarrollo, permitir todos los orígenes de localhost
 origins = [
-    "http://localhost:5173",  # Vite dev server
-    "http://localhost:5174",  # Vite dev server (puerto alternativo)
-    "http://localhost:3000",  # React dev server alternativo
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "http://localhost:3000",
     "http://127.0.0.1:5173",
     "http://127.0.0.1:5174",
     "http://127.0.0.1:3000",
@@ -19,12 +21,13 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
-    allow_headers=["*"],
+    allow_methods=["*"],  # Permitir todos los métodos
+    allow_headers=["*"],  # Permitir todos los headers
     expose_headers=["*"],
 )
 
 app.include_router(game_router, prefix="/api/v1")
+app.include_router(room_router, prefix="/api/v1")
 
 @app.websocket("/ws/game/{game_id}")
 async def websocket_game(websocket: WebSocket, game_id: str):

@@ -1,6 +1,36 @@
 import axios from 'axios';
 import { API_ENDPOINTS } from '../config/api';
 
+// ===== TIPOS DE SALAS (exportados primero) =====
+export interface RoomPlayer {
+  id: string;
+  name: string;
+  piece: string;
+  is_host: boolean;
+}
+
+export interface RoomResponse {
+  room_id: string;
+  code: string;
+  host_id: string;
+  players: RoomPlayer[];
+  status: string;
+  max_players: number;
+  game_id?: string | null;
+}
+
+export interface CreateRoomRequest {
+  player_name: string;
+  player_piece: string;
+}
+
+export interface JoinRoomRequest {
+  room_code: string;
+  player_name: string;
+  player_piece: string;
+}
+
+// ===== TIPOS DE JUEGO =====
 const api = axios.create({
   baseURL: API_ENDPOINTS.GAMES,
   headers: {
@@ -37,6 +67,8 @@ export interface PlayerState {
   in_jail: boolean;
   jail_turns: number;
   get_out_of_jail_cards: number;
+  piece?: string | null;  // Ficha del jugador
+  has_rolled_dice?: boolean;  // Si el jugador ya tiró los dados en este turno
 }
 
 export interface BoardTile {
@@ -193,6 +225,84 @@ export const gameAPI = {
   deleteGame: async (gameId: string) => {
     const response = await api.delete(`/${gameId}`);
     return response.data;
+  },
+};
+
+// API para Salas
+const roomApi = axios.create({
+  baseURL: API_ENDPOINTS.ROOMS,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  timeout: 10000, // 10 segundos de timeout
+});
+
+export const roomAPI = {
+  // Obtener todas las fichas disponibles
+  getPieces: async () => {
+    const response = await roomApi.get('/pieces');
+    return response.data.pieces as string[];
+  },
+
+  // Crear una sala
+  createRoom: async (playerName: string, playerPiece: string) => {
+    const response = await roomApi.post('/create', {
+      player_name: playerName,
+      player_piece: playerPiece,
+    });
+    return response.data as RoomResponse;
+  },
+
+  // Unirse a una sala
+  joinRoom: async (roomCode: string, playerName: string, playerPiece: string) => {
+    const response = await roomApi.post('/join', {
+      room_code: roomCode,
+      player_name: playerName,
+      player_piece: playerPiece,
+    });
+    return response.data as RoomResponse;
+  },
+
+  // Obtener información de una sala
+  getRoom: async (roomId: string) => {
+    const response = await roomApi.get(`/${roomId}`);
+    return response.data as RoomResponse;
+  },
+
+  // Obtener sala por código
+  getRoomByCode: async (code: string) => {
+    const response = await roomApi.get(`/code/${code}`);
+    return response.data as RoomResponse;
+  },
+
+  // Obtener fichas disponibles en una sala
+  getAvailablePieces: async (roomId: string) => {
+    const response = await roomApi.get(`/${roomId}/pieces`);
+    return response.data.available_pieces as string[];
+  },
+
+  // Abandonar sala
+  leaveRoom: async (roomId: string, playerId: string) => {
+    const response = await roomApi.post(`/${roomId}/leave`, { player_id: playerId });
+    return response.data;
+  },
+
+  // Eliminar sala
+  deleteRoom: async (roomId: string) => {
+    const response = await roomApi.delete(`/${roomId}`);
+    return response.data;
+  },
+
+  // Iniciar juego desde sala
+  startGameFromRoom: async (roomId: string) => {
+    const response = await roomApi.post(`/${roomId}/start-game`);
+    return response.data;
+  },
+
+  // Listar todas las salas
+  listRooms: async () => {
+    const response = await roomApi.get('');
+    return response.data as RoomResponse[];
   },
 };
 

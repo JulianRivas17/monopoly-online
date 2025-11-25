@@ -2,39 +2,154 @@
   display: grid;
   grid-template-columns: repeat(11, 1fr);
   grid-template-rows: repeat(11, 1fr);
-  gap: 2px;
+  gap: 0;
   width: 100%;
   max-width: 800px;
   aspect-ratio: 1;
   margin: 0 auto;
-  background: #2c3e50;
-  padding: 2px;
+  background: #1a1a1a;
+  padding: 3px;
   border-radius: 8px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  border: 4px solid #8b4513;
+}
+
+/* Centro del tablero */
+.game-board::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  background: linear-gradient(135deg, #d4af37 0%, #f4e4bc 50%, #d4af37 100%);
+  border-radius: 4px;
+  z-index: 0;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Logo MONOPOLY en el centro */
+.game-board::after {
+  content: 'MONOPOLY';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  font-size: 5em;
+  font-weight: 900;
+  font-family: 'Arial Black', Arial, sans-serif;
+  color: #8b0000;
+  z-index: 1;
+  letter-spacing: 0.15em;
+  text-shadow: 
+    3px 3px 0px #000,
+    6px 6px 10px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  opacity: 0.9;
 }
 
 .board-tile {
-  background: #ecf0f1;
-  border: 1px solid #bdc3c7;
+  background: #ffffff;
+  border: 1px solid #8b4513;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 4px;
-  font-size: 10px;
+  padding: 3px;
+  font-size: 9px;
   position: relative;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: all 0.3s ease;
   overflow: hidden;
+  z-index: 2;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+  font-family: 'Arial', sans-serif;
+  user-select: none;
+}
+
+.board-tile:active {
+  transform: scale(0.98);
 }
 
 .board-tile:hover {
-  transform: scale(1.05);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transform: scale(1.08);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
   z-index: 10;
+  border-color: #ffd700;
 }
 
 .board-tile.current-player {
-  box-shadow: 0 0 0 3px #f39c12;
+  box-shadow: 0 0 0 3px #ffd700, 0 0 20px rgba(255, 215, 0, 0.8);
+  z-index: 3;
+  border-color: #ffd700;
+}
+
+/* Casillas de esquina - más grandes y destacadas */
+.board-tile.go {
+  background: linear-gradient(180deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  font-weight: bold;
+  border: 2px solid #c0392b;
+  font-size: 11px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.board-tile.go::before {
+  content: '→';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 14px;
+  color: #ffd700;
+}
+
+.board-tile.jail {
+  background: linear-gradient(180deg, #ffe66d 0%, #ffd93d 100%);
+  color: #8b4513;
+  font-weight: bold;
+  border: 2px solid #d4af37;
+  font-size: 10px;
+  text-align: center;
+}
+
+.board-tile.jail::before {
+  content: 'JUST';
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 7px;
+  font-weight: normal;
+}
+
+.board-tile.go_to_jail {
+  background: linear-gradient(180deg, #4ecdc4 0%, #44a08d 100%);
+  color: white;
+  font-weight: bold;
+  border: 2px solid #2c7873;
+  font-size: 10px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.board-tile.go_to_jail::before {
+  content: '→';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 14px;
+  color: #ffd700;
+}
+
+/* Parada Gratuita */
+.board-tile:nth-child(21) {
+  background: linear-gradient(180deg, #a8e6cf 0%, #7fcdbb 100%);
+  color: #2c3e50;
+  font-weight: bold;
+  border: 2px solid #26a69a;
+  font-size: 10px;
 }
 
 /* Posiciones específicas del tablero de Monopoly */
@@ -241,15 +356,31 @@
 .tile-name {
   font-weight: bold;
   text-align: center;
-  font-size: 9px;
-  line-height: 1.1;
-  margin-bottom: 2px;
+  font-size: 8px;
+  line-height: 1.2;
+  margin-bottom: 1px;
+  color: #2c3e50;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.board-tile.go .tile-name,
+.board-tile.go_to_jail .tile-name {
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.board-tile.jail .tile-name {
+  color: #8b4513;
+  margin-top: 8px;
 }
 
 .tile-price {
-  font-size: 8px;
+  font-size: 7px;
   color: #27ae60;
   font-weight: bold;
+  margin-top: 1px;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
 }
 
 .tile-owner {
@@ -276,17 +407,175 @@
 
 .tile-players {
   position: absolute;
-  bottom: 0;
+  bottom: 2px;
   left: 0;
   right: 0;
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 2px;
+  flex-wrap: wrap;
+  z-index: 10;
+  max-width: 100%;
 }
 
 .player-marker {
-  font-size: 10px;
+  font-size: 16px;
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 50%;
+  padding: 2px;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  line-height: 1;
+  min-width: 20px;
+  min-height: 20px;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  z-index: 5;
+  transition: transform 0.2s ease;
+}
+
+.player-marker:hover {
+  transform: scale(1.2);
+  z-index: 6;
+}
+
+/* Estilos para propiedades con colores - barra superior */
+.board-tile.property {
+  position: relative;
+}
+
+.board-tile.property::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--property-color, #E0E0E0);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+/* Casillas especiales - Suerte y Caja de Comunidad */
+.board-tile.chance,
+.board-tile.community_chest {
+  background: linear-gradient(180deg, #fff9e6 0%, #ffeaa7 100%);
+  border: 2px solid #fdcb6e;
+  position: relative;
+  overflow: visible;
+}
+
+.tile-card-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%;
+  height: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+}
+
+.board-tile.chance:hover .tile-card-icon,
+.board-tile.community_chest:hover .tile-card-icon {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.chance-card {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  box-shadow: 
+    0 4px 10px rgba(0, 0, 0, 0.4),
+    inset 0 2px 5px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.2);
+  border: 2px solid #c0392b;
+  position: relative;
+}
+
+.chance-card::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.chest-card {
+  background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+  box-shadow: 
+    0 4px 10px rgba(0, 0, 0, 0.4),
+    inset 0 2px 5px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.2);
+  border: 2px solid #2c7873;
+  position: relative;
+}
+
+.chest-card::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.card-symbol {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: white;
+  text-shadow: 
+    2px 2px 4px rgba(0, 0, 0, 0.6),
+    0 0 10px rgba(0, 0, 0, 0.3);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+  position: relative;
+  z-index: 2;
+}
+
+.chance-card .card-symbol {
+  font-size: 2em;
+  font-family: 'Arial Black', Arial, sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.chest-card .card-symbol {
+  font-size: 1.8em;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+/* Asegurar que el nombre de la casilla esté visible */
+.board-tile.chance .tile-name,
+.board-tile.community_chest .tile-name {
+  position: relative;
+  z-index: 2;
+  font-size: 7px;
+  margin-bottom: 0;
+  color: #8b4513;
+  font-weight: bold;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+  margin-top: 2px;
+}
+
+.board-tile.tax {
+  background: linear-gradient(180deg, #dfe6e9 0%, #b2bec3 100%);
+  border: 1px solid #636e72;
+  color: #2d3436;
+  font-weight: bold;
 }
 
 

@@ -31,9 +31,11 @@ class PlayerState(BaseModel):
     in_jail: bool
     jail_turns: int = 0
     get_out_of_jail_cards: int = 0
+    piece: Optional[str] = None  # Ficha del jugador
+    has_rolled_dice: bool = False  # Si el jugador ya tiró los dados en este turno
 
 class BoardTile(BaseModel):
-    position: int
+    index: int  # Cambiado de position a index para coincidir con el frontend
     name: str
     type: str  # "go" | "property" | "tax" | "jail" | "go_to_jail" | "chance" | "community_chest"
     price: Optional[int] = None

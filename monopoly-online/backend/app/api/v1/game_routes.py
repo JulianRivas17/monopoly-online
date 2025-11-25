@@ -228,10 +228,13 @@ async def declare_bankrupt(game_id: str, request: BankruptRequest):
         raise HTTPException(status_code=500, detail=f"Error interno: {str(e)}")
 
 @router.delete("/{game_id}")
-def delete_game(game_id: str):
-    """Elimina un juego de la memoria (útil para desarrollo/debug)"""
+async def delete_game(game_id: str):
+    """Elimina un juego de la memoria y notifica a todos los clientes"""
     try:
-        return GameService.delete_game(game_id)
+        result = GameService.delete_game(game_id)
+        # Broadcast que el juego fue eliminado
+        await broadcast_game_updated(game_id, {"event": "game_ended", "message": "La partida ha sido finalizada"})
+        return result
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:

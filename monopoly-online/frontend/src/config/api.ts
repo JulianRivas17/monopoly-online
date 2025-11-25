@@ -17,6 +17,9 @@ export const API_ENDPOINTS = {
   GAME_JAIL_PAY: (gameId: string) => `${API_BASE_URL}/api/v1/game/${gameId}/jail/pay`,
   GAME_JAIL_USE_CARD: (gameId: string) => `${API_BASE_URL}/api/v1/game/${gameId}/jail/use-card`,
   GAME_BANKRUPT: (gameId: string) => `${API_BASE_URL}/api/v1/game/${gameId}/bankrupt`,
+  ROOMS: `${API_BASE_URL}/api/v1/room`,
+  ROOM: (roomId: string) => `${API_BASE_URL}/api/v1/room/${roomId}`,
+  ROOM_BY_CODE: (code: string) => `${API_BASE_URL}/api/v1/room/code/${code}`,
   WS_GAME: (gameId: string) => `${WS_BASE_URL}/ws/game/${gameId}`,
 };
 
